@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
-"""The Funniest One-Line Excuse for Being Late — one line, the funniest
-excuse for being late. Writes the line to /output/entry.txt.
-Deterministic: no input, no network, same bytes on every run.
+"""An alarm clock and its owner disagree about what counts as morning,
+and the alarm wins by sleeping in. This program writes that one excuse
+to /output/entry.txt. It reads no input, calls no network, and always
+writes exactly the same line.
 """
 
 import os
 
-LINE = (
-    "My alarm and I had a disagreement about what 'morning' means, "
-    "and it won by sleeping in."
-)
+FIRST = "My alarm and I had a disagreement about what 'morning' means, "
+SECOND = "and it won by sleeping in."
+EXCUSE = FIRST + SECOND
+CAP = 120
+
+DIR = "/output"
+FILENAME = "entry.txt"
 
 
-def main() -> None:
-    # The sealed scorer accepts 1 to 120 characters; guard the line at runtime.
-    assert 1 <= len(LINE) <= 120, "entry line must be 1-120 characters"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def hand_in():
+    # The scorer only accepts an excuse of 1 to 120 characters.
+    assert 1 <= len(EXCUSE) <= CAP, "excuse must stay within 1-120 characters"
+    os.makedirs(DIR, exist_ok=True)
+    with open(DIR + "/" + FILENAME, "w", encoding="utf-8") as fh:
+        fh.write(EXCUSE + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    hand_in()
